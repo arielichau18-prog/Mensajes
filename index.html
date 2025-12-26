@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mensajes</title>
+
+<style>
+  body {
+    background: rgba(0, 0, 0, 0.4);
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .ventana {
+    background: white;
+    width: 420px;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    text-align: center;
+  }
+
+  button {
+    margin-top: 15px;
+    padding: 8px 18px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="ventana">
+  <p id="mensaje"></p>
+  <button id="btn" onclick="siguiente()">Siguiente</button>
+</div>
+
+<script>
+  const mensajes = [
+    "Hola 👋",
+    "Espero hayas visto los videos de '50 cosas sobre mí' ",
+    "Si no es así, en la siguiente pestaña hay un ejemplo",
+    "",
+    "Rickroll en 2025...ya sé, no es de lo más creativo.",
+    "En fin, la verdad que es bastante intuitivo lo que busco demostrar.",
+    "Cada ventana te dará información sobre mí, esta fue la manera ''creativa'' que hallé para contarte cosas que ya sabías, o aún no, sobre mí.' ",
+    "Sin más, comienzo...",
+    "<strong>Dato 1:</strong> Nací en Ibarra el 25/06/2005, sin embargo, tengo cuidadanía quiteña...raro.",
+    "<strong>Dato 2:</strong> He tenido, a lo largo de la vida, 3 mascotas, llamados 'Gohan' ,'Toby' y el más reciente y conocido 'Saiko'",
+    "<strong>Dato 3:</strong> Casi fui secuestrado a la edad de 3 años, vivía por la 'Y' y si no era por mi tío, facil no nos llegábamos a conocer en la vida.",
+    "<strong>Dato 4:</strong> Escucho de todo, no juzgo el género, pero sí al artista.",
+    "<strong>Dato 5:</strong> No me desagrada el estar solo, pero no me hago a la idea de que me dejen solo.",
+    "<strong>Dato 6:</strong> En la escuela no tenía muchos amigos, fuí bulleado en segundo de básica, de ahí fue gracias a Factos que empecé a socializar demasiado fácil.",
+    "<strong>Dato 7:</strong> Soy medianamente bueno aprendiendo algo nuevo, siempre y cuando sea algo que me guste.",
+    "<strong>Dato 8:</strong> No debe de sorprenderla, pero, no soy de confiar tan fácil en las personas.",
+    "<strong>Dato 9:</strong> Prefiero perros antes que gatos, porque los perros me parecen más expresivos. Esto no significa que odie a los gatos.",
+    "<strong>Dato 10:</strong> Le tengo un ''trauma'' a los Hot Dogs, todo esto a causa de una intoxicación que tuve a mis 9 años, al comprar en un puesto del Parque la Carolina.",
+    "<strong>Dato 11:</strong> De pequeño era muy asustadizo, un gran contraste con mi ''versión'' actual.",
+    "<strong>Dato 12:</strong> Mi primer celular fue un Samsung S3 mini, pero me lo robaron a la edad de 11 años.",
+    "<strong>Dato 13:</strong> Mis primeras apuestas trataban sobre cuánto tiempo duraría alguna relacion en el colegio...en base a eso llegué a ganar un aproximado de $3.",
+    "<strong>Dato 14:</strong> Es muy difícil que me provoquen para pelear, y cuando un weon lo intentó, me reí xd.",
+    "<strong>Dato 15:</strong> Me adelanto a cosas que ni han ocurrido para minimizar el impacto negativo que podrían llegar a generarme, el ejemplo de esto fue la temprana muerte de Kenji...no estaba preparado para algo así y afectó mucho.",
+    "<strong>Dato 16:</strong> Considero que una amistad no debe de valorarse por la cantidad de información que conoces acerca de la otra persona, sino por la comodidad que genera estar con esa persona.",
+    "<strong>Dato 17:</strong> Mi plan de retiro sería tener una finca, me gustaría estar alejado de todo lo urbano.",
+    "<strong>Dato 18:</strong> Odio a las personas que no tienen criterio propio y solo repiten lo que una multitud o ''líder'' dice.",
+    "<strong>Dato 19:</strong> Es difícil que una persona me pueda incomodar sólo con su presencia.",
+    "<strong>Dato 20:</strong> Soy muy versátil cuando se trata de ''imitar'' el humor de alguien a quien voy conociendo.",
+    "<strong>Dato 21:</strong> He salido ileso de algunos robos únicamente por mantener conversación con el ladrón, a excepción del robo de mi celular, en ese caso ni me enteré que lo habían sacado de la mochila...",
+    "<strong>Dato 22:</strong> Desconozco quién fue la primera persona en referirse a mí como 'Icha'.",
+    "<strong>Dato 23:</strong> No me he tomado el tiempo de investigar que estilo o tipo de ropa queda mejor conmigo, pero no por ello voy a segur tendencias weonas xd.",
+    "<strong>Dato 24:</strong> Me gusta causar incomodidad a personas que tienen algun estereotipo de mí, ya sea creer que les voy a robar o cosas así, es divertido ver cómo cambian de asiento o de calle XD.",
+    "<strong>Dato 25:</strong> No es un dato como tal, pero cada vez que te digo o escribo 'Te Amo' son de lo más sincero posible.",
+    "Sé que son 50 Datos, pero considero que 25 es demasiado para este año",
+    "Fin 😊"
+  ];
+
+  let indice = 0;
+  const texto = document.getElementById("mensaje");
+  const boton = document.getElementById("btn");
+
+  texto.innerHTML = mensajes[indice];
+
+  function siguiente() {
+    indice++;
+
+    if (indice < mensajes.length) {
+
+      if (indice === 3) {
+        texto.innerHTML = `
+          Este es el ejemplo xd <br><br>
+          <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank">
+            Haz clic aquí
+          </a>
+        `;
+      } else {
+        texto.innerHTML = mensajes[indice];
+      }
+
+    } else {
+      texto.innerHTML = "Fin de los mensajes.<br><br>Puedes cerrar esta pestaña.";
+      boton.style.display = "none";
+    }
+  }
+</script>
+
+</body>
+</html>
